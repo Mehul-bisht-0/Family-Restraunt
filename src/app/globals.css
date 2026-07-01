@@ -1,26 +1,325 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================================
+   FAM JAM — Amrit Palace Visual Language
+   Dim-lit fine dining: warm sand canvas, charcoal darks, copper ember accent,
+   whisper-weight serif display, compact geometric sans body, 3px corners.
+   ============================================================================ */
+
+@theme {
+  /* Colors (DESIGN.md) */
+  --color-warm-sand: #d8cbb8;
+  --color-charcoal: #2c2c2c;
+  --color-smoke: #dfdad5;
+  --color-taupe: #b6ab9c;
+  --color-greige: #bfb4a3;
+  --color-obsidian: #292622;
+  --color-ember: #d49653;
+  --color-stone: #978e81;
+  --color-bark: #615b53;
+
+  /* Typography (DESIGN.md) */
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Geometry (DESIGN.md: 3px max radius) */
+  --radius-sm: 3px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+
+  /* Aliases for compatibility */
+  --color-background: var(--color-warm-sand);
+  --color-foreground: var(--color-charcoal);
+  --color-primary: var(--color-ember);
+  --color-ring: var(--color-ember);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ----------------------------------------------------------------------------
+   Base
+   ---------------------------------------------------------------------------- */
+
+* {
+  border-color: var(--color-taupe);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-warm-sand);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--color-ember) 35%, transparent);
+  color: var(--color-obsidian);
+}
+
+/* ----------------------------------------------------------------------------
+   Focus — keyboard a11y
+   ---------------------------------------------------------------------------- */
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------------------------
+   Typography (DESIGN.md)
+   ---------------------------------------------------------------------------- */
+
+@layer components {
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 0.80;
+  }
+  .heading-lg {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 0.85;
+  }
+  .heading {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    line-height: 0.92;
+  }
+  .heading-sm {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.006em;
+    line-height: 1.2;
+  }
+
+  /* Body text (DESIGN.md) */
+  .body-text {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.4;
+    max-width: 560px;
+    color: var(--color-charcoal);
+  }
+  .body-text-on-dark {
+    color: var(--color-warm-sand);
+  }
+  .caption {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+  }
+
+  /* Container (DESIGN.md: max-width 1200px) */
+  .container-px {
+    @apply mx-auto w-full px-5 sm:px-8;
+    max-width: 1200px;
+  }
+
+  /* Buttons (DESIGN.md: ghost/outlined only, 3px radius) */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap select-none;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    border-radius: 3px;
+    transition: background 0.2s;
+  }
+  .btn-md {
+    padding: 10px 20px;
+  }
+  .btn-lg {
+    padding: 12px 28px;
+    font-size: 13px;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--color-warm-sand);
+    color: var(--color-warm-sand);
+  }
+  .btn-ghost:hover {
+    background: rgba(216, 203, 184, 0.08);
+  }
+  .btn-ghost-light {
+    background: transparent;
+    border: 1px solid var(--color-charcoal);
+    color: var(--color-charcoal);
+  }
+  .btn-ghost-light:hover {
+    background: rgba(44, 44, 44, 0.04);
+  }
+  .btn-ghost-ember {
+    background: transparent;
+    border: 1px solid var(--color-ember);
+    color: var(--color-ember);
+  }
+  .btn-ghost-ember:hover {
+    background: rgba(212, 150, 83, 0.08);
+  }
+  .btn-ember-fill {
+    background: var(--color-ember);
+    border: 1px solid var(--color-ember);
+    color: var(--color-obsidian);
+  }
+  .btn-ember-fill:hover {
+    background: #c08940;
+    border-color: #c08940;
+  }
+
+  /* Chips (for current components) */
+  .chip {
+    @apply inline-flex items-center gap-2;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 12px;
+    border-radius: 3px;
+    border: 1px solid var(--color-taupe);
+    padding: 6px 12px;
+  }
+  .chip-cream {
+    background: var(--color-smoke);
+    color: var(--color-charcoal);
+  }
+  .chip-leaf {
+    background: rgba(212, 150, 83, 0.1);
+    border-color: rgba(212, 150, 83, 0.25);
+    color: var(--color-ember);
+  }
+
+  /* Cards (DESIGN.md: 3px radius, flat) */
+  .card {
+    border-radius: 3px;
+    border: 1px solid var(--color-taupe);
+    background: var(--color-smoke);
+    padding: 20px;
+  }
+  .card-sand {
+    background: var(--color-warm-sand);
+  }
+  .card-dark {
+    background: var(--color-charcoal);
+    border-color: var(--color-bark);
+    color: var(--color-smoke);
+  }
+
+  /* Tags (DESIGN.md) */
+  .tag {
+    @apply inline-flex items-center gap-1;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--color-taupe);
+    color: var(--color-charcoal);
+    background: var(--color-smoke);
+  }
+  .tag-dark {
+    border-color: var(--color-greige);
+    color: var(--color-warm-sand);
+    background: rgba(216, 203, 184, 0.06);
+  }
+  .tag-ember {
+    border-color: var(--color-ember);
+    color: var(--color-ember);
+    background: rgba(212, 150, 83, 0.08);
+  }
+
+  /* Overline (DESIGN.md) */
+  .overline {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-warm-sand);
+  }
+  .overline-light {
+    color: var(--color-charcoal);
+  }
+  .overline-muted {
+    color: var(--color-stone);
+  }
+  .overline-ember {
+    color: var(--color-ember);
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--color-taupe);
+  }
+  .divider-dark {
+    border-top-color: var(--color-bark);
+  }
+
+  /* Scroll rail (hide scrollbar) */
+  .scroll-rail {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .scroll-rail::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   Reveal-on-scroll
+   ---------------------------------------------------------------------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ----------------------------------------------------------------------------
+   Keyframes
+   ---------------------------------------------------------------------------- */
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.98); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }
